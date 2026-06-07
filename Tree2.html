@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Kashyap's Family Tree</title>
+	<link rel="icon" href="Logo/logo.jpg" type="image/icon type">
+
+	<!-- Tooltip files -->
+	<link rel="Script/stylesheet" href="jqueryfile.js">
+  	<script src="Script/jquery.js"></script>
+  	<script src="Script/jquerybootstrap.js"></script>
+
+	<style>
+		body {margin: 0; padding: 0; height: 2000px; width: 9700px; background-image: url("Background/abc.jpg");  background-size: 9700px 2000px;}
+
+.tree ul {
+	padding-top: 20px; position: relative;
+	
+	transition: all 0.5s;
+	-webkit-transition: all 0.5s;
+	-moz-transition: all 0.5s;
+}
+
+.tree li {
+	float: left; text-align: center;
+	list-style-type: none;
+	position: relative;
+	padding: 20px 5px 0 5px;
+	
+	transition: all 0.5s;
+	-webkit-transition: all 0.5s;
+	-moz-transition: all 0.5s;
+}
+
+/*We will use ::before and ::after to draw the connectors*/
+
+.tree li::before, .tree li::after{
+	content: '';
+	position: absolute; top: 0; right: 50%;
+	border-top: 1px solid #ccc;
+	width: 50%; height: 20px;
+}
+.tree li::after{
+	right: auto; left: 50%;
+	border-left: 1px solid #ccc;
+}
+
+/*We need to remove left-right connectors from elements without 
+any siblings*/
+.tree li:only-child::after, .tree li:only-child::before {
+	display: none;
+}
+
+/*Remove space from the top of single children*/
+.tree li:only-child{ padding-top: 0;}
+
+/*Remove left connector from first child and 
+right connector from last child*/
+.tree li:first-child::before, .tree li:last-child::after{
+	border: 0 none;
+}
+/*Adding back the vertical connector to the last nodes*/
+.tree li:last-child::before{
+	border-right: 1px solid #ccc;
+	border-radius: 0 5px 0 0;
+	-webkit-border-radius: 0 5px 0 0;
+	-moz-border-radius: 0 5px 0 0;
+}
+.tree li:first-child::after{
+	border-radius: 5px 0 0 0;
+	-webkit-border-radius: 5px 0 0 0;
+	-moz-border-radius: 5px 0 0 0;
+}
+ 
+/*Time to add downward connectors from parents*/
+.tree ul ul::before{
+	content: '';
+	position: absolute; top: 0; left: 50%;
+	border-left: 1px solid #ccc;
+	width: 0; height: 20px;
+}
+
+.tree li a{
+	border: 1px solid #ccc;
+	padding: 5px 10px;
+	text-decoration: none;
+	color: #ffffff;
+	font-family: arial, verdana, tahoma;
+	font-size: 12px;
+	display: inline-block;
+	
+	border-radius: 5px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	
+	transition: all 0.5s;
+	-webkit-transition: all 0.5s;
+	-moz-transition: all 0.5s;
+}
+
+/*Time for some hover effects*/
+/*We will apply the hover effect the the lineage of the element also*/
+.tree li a:hover, .tree li a:hover+ul li a {
+	background: #c8e4f8; color: #000; border: 1px solid #000000;
+}
+/*Connector styles on hover*/
+.tree li a:hover+ul li::after, 
+.tree li a:hover+ul li::before, 
+.tree li a:hover+ul::before, 
+.tree li a:hover+ul ul::before{
+	border-color:  #000000;
+}
+
+/*Thats all. I hope you enjoyed it.
+Thanks :)*/
+	</style>
+</head>
+<body>
+	<div class="tree">
+		<ul>
+			<li>
+				<a style="color:#f26f8e;" href="#">Jhunnu Kashyap</a>
+				<ul>
+					<li>
+						<a style="color:#f26f8e;" href="#">Kallu</a>
+						<ul>
+							<li>
+								<a style="color:#f26f8e;" href="#">Dhoundi</a>									<!-- Dhoundi's Family -->
+								<ul>
+									<li>
+										<a style="color:#f26f8e;" href="#">Kamle</a>
+									</li>
+									<li>
+										<a style="color:#f26f8e;" href="#">Rameshwar</a>
+									</li>
+									<li>
+										<a style="color:#f26f8e;" href="#">Ram Nath</a>
+									</li>
+									<li>
+										<a style="color:#f26f8e;" href="#">Moti Lal</a>
+									</li>
+								</ul>													
+							</li>
+							<li>
+								<a style="color:#f26f8e;" href="#">Mool Chand</a>							 <!-- Mool Chand's Family -->
+								<ul>
+									<li>
+										<a style="color:#f26f8e;" href="#">Govind Prasad</a>
+										<ul>
+											<li>
+												<a style="color:#f26f8e;" href="#">Sukhdevi Kashyap</a>
+												<ul>
+													<li>
+														<a style="color:#f26f8e;" href="#">Rameshwar Dayal Kashyap</a>
+														<ul>
+															<li>
+																<a style="color:#f26f8e;" href="#" data-toggle="tooltip" title="Wife of Rameshwar Dayal Kashyap">Basanti Kashyap</a>
+																<ul>
+																	<li>
+																		<a href="#">Vishnu Dayal Kashyap</a>
+																		<ul>
+																			<li>
+																				<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Vishnu Dayal Kashyap">Guddi Kashyap</a>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="#">Kake</a>
+																	</li>
+																	<li>
+																		<a href="#">Girija Kashyap</a>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a href="#">Shri Ram Kashyap</a>
+														<ul>
+															<li>
+																<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Shri Ram Kashyap">Uma</a>
+																<ul>
+																	<li>
+																		<a href="#">Rakesh Kashyap</a>
+																		<ul>
+																			<li>
+																				<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Rakesh Kashyap">Usha Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="#">Harshit Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="#">Mukesh Kashyap</a>
+																		<ul>
+																			<li>
+																				<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Mukesh Kashyap">Ragini Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="#">Arpit Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Shri Ram Kashyap">Shyama</a>
+																		<ul>
+																			<li>
+																				<a href="#">Brijesh</a>
+																				<ul>
+																					<li>
+																						<a href="#">Sandeep</a>
+																					</li>
+																					<li>
+																						<a href="#">Salil</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a style="color:#f26f8e;" href="#">Radhey Shyam Kashyap</a>		<!-- Our Family -->
+														<ul>
+															<li>
+																<a style="color:#f26f8e;" href="#" data-toggle="tooltip" title="Wife of Radhey Shyam Kashyap">Kaushlya Kashyap</a>
+																<ul>
+																	<li>
+																		<a href="#">Ram Kripal Kashyap</a>
+																		<ul>
+																			<li>
+																				<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Ram Kripal Kashyap">Aarti Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="#">Keshav Kashyap</a>
+																						<ul>
+																							<li>
+																								<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Keshav Kashyap">Shivani Kashyap</a>
+																								<ul>
+																									<li>
+																										<a href="#">Abhimanyu Kashyap</a>
+																									</li>
+																									<li>
+																										<a href="#">Lakhan Kashyap</a>
+																									</li>
+																								</ul>
+																							</li>
+																						</ul>
+																					</li>
+																					<li>
+																						<a href="#" data-toggle="tooltip" title="Daughter of Ram Kripal Kashyap">Jyoti Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>															
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="Images/SSK.jpg">Shyam Sunder Kashyap</a>
+																		<ul>
+																			<li>
+																				<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Shyam Sunder Kashyap">Baleshwari Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="Images/Gaurav.jpeg">Gaurav Kashyap</a>
+																					</li>
+																					<li>
+																						<a href="Images/Vickey.jpg">Vickey Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="Images/DDK.jpeg">Deen Dayal Kashyap</a>
+																		<ul>
+																			<li>
+																				<a style="color:#19d16d;" href="Images/ReenaK.jpeg" data-toggle="tooltip" title="Wife of Deen Dayal Kashyap">Reena Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="Images/Rohit.jpeg">Rohit Kashyap</a>
+																					</li>
+																					<li>
+																						<a href="Images/Sahil.jpeg">Sahil Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="#">Vinod Kumar Kashyap</a>
+																		<ul>
+																			<li>
+																				<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Vinod Kumar Kashyap">Shobha Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="#" data-toggle="tooltip" title="Daughter of Vinod Kumar Kashyap">Roshni Kashyap</a>
+																					</li>
+																					<li>
+																						<a href="#">Prayan Kashyap</a>
+																					</li>
+																					<li>
+																						<a href="#">Aryan Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Radhey Shyam Kashyap">Suman Kashyap</a>
+																	</li>
+																</ul>
+															</li>	
+														</ul>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li>
+										<a style="color:#f26f8e;" href="#">Neksu Kashyap</a>
+										<ul>
+											<li>
+												<a style="color:#f26f8e;" href="#">Triveni Kashyap</a>
+												<ul>
+													<li>
+														<a href="#">Mohan Lal Kashyap</a>
+														<ul>
+															<li>
+																<a style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Mohan Lal Kashyap">Sudama Kashyap</a>
+																<ul>
+																	<li>
+																		<a href="#">Manoj Kumar</a>
+																		<ul>
+																			<li>
+																				<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Manoj Kashyap">Babli Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="#" data-toggle="tooltip" title="Daughter of Manoj Kashyap">Komal Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="#">Raju Kashyap</a>
+																		<ul>
+																			<li>
+																				<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Raju Kashyap">Gunjan Kashyap</a>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<ul>
+																			<li>
+																				<a href="#">Pawan Kumar Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Pawan Kumar Kashyap">Pooja Kashyap</a>
+																						<ul>
+																							<li>
+																								<a href="#" data-toggle="tooltip" title="Daughter of Pawan Kumar Kashyap">Sangeeta Kashyap</a>
+																							</li>
+																						</ul>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a style="color:#f26f8e;" href="#">Dhruv Kashyap</a>
+														<ul>
+															<li>
+																<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Dhruv Kashyap">Pushpa Kashyap</a>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a style="color:#f26f8e;" href="#">Kishore Kashyap</a>
+														<ul>
+															<li>
+																<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Kishore Kashyap">Rajeshwari Kashyap</a>
+																<ul>
+																	<li>
+																		<a href="#">Sanil Kumar</a>
+																	</li>
+																	<li>
+																		<a href="#">Lakhan Kashyap</a>
+																	</li>
+																	<li>
+																		<a href="#">Sachin Kashyap</a>
+																	</li>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Kishore Kashyap">Soniya Kashyap</a>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li>
+										<a href="#">Ram Lal Kashyap</a>
+										<ul>
+											<li>
+												<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Ram Lal Kashyap">Lali</a>
+												<ul>
+													<li>
+														<a href="#">Arun Kashyap</a>
+														<ul>
+															<li>
+																<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Arun Kashyap">Tara Kashyap</a>
+																<ul>
+																	<li>
+																		<a href="#">Vijay Kashyap</a>
+																		<ul>
+																			<li>
+																				<a href="#" style="color:#19d16d;" href="#" data-toggle="tooltip" title="Wife of Vijay Kashyap">Jaya Kashyap</a>
+																				<ul>
+																					<li>
+																						<a href="#" data-toggle="tooltip" title="Daughter of Vijay Kashyap">Prinjwel Kashyap</a>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</li>
+																	<li>
+																		<a href="#">Vivek Kashyap</a>
+																	</li>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Arun Kashyap">Archana Kashyap</a>
+																	</li>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Arun Kashyap">Anjana Kashyap</a>
+																	</li>
+																	<li>
+																		<a style="color:#f26f8e;" href="#" data-toggle="tooltip" title="Daughter of Arun Kashyap">Kalpana Kashyap</a>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a style="color:#f26f8e;" href="#" data-toggle="tooltip" title="Daughter of Ram Lal Kashyap">Nirmala Kashyap</a>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Lal Kashyap">Meera Kashyap</a>
+														<ul>
+															<li>
+																<a href="#">Amar</a>
+															</li>
+															<li>
+																<a href="#">Asu</a>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Lal Kashyap">Santosh Kashyap</a>
+														<ul>
+															<li>
+																<a href="#">Adrsh</a>
+															</li>
+															<li>
+																<a href="#">Puppy</a>
+															</li>
+															<li>
+																<a href="#">Pinki</a>
+															</li>
+															<li>
+																<a href="#">Reeta</a>
+															</li>
+															<li>
+																<a href="#">Reena</a>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Lal Kashyap">Manorama Kashyap</a>
+														<ul>
+															<li>
+																<a href="#">Vikram</a>
+															</li>
+															<li>
+																<a href="#">Adish</a>
+															</li>
+															<li>
+																<a href="#">B Indu</a>
+															</li>
+															<li>
+																<a href="#">Neha</a>
+															</li>
+															<li>
+																<a href="#">Kirti</a>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Lal Kashyap">Ravendri</a>
+														<ul>
+															<li>
+																<a href="#">Shiva</a>
+															</li>
+														</ul>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li>
+										<a style="color:#f26f8e;" href="#">Ram Prasad Kashyap</a>
+										<ul>
+											<li>
+												<a style="color:#f26f8e;" href="#" data-toggle="tooltip" title="Wife of Ram Prasad Kashyap">Ketuki Kashyap</a>
+												<ul>
+													<li>
+														<a style="color:#f26f8e;" href="#">Anil Kumar Kashyap</a>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Prasad Kashyap">Laxmi Kashyap</a>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Prasad Kashyap">Saraswati</a>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Prasad Kashyap">Saroj Kashyap</a>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Ram Prasad Kashyap">Sakuntla Kashyap</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li>
+										<a style="color:#f26f8e;" href="#">Roop Lal Kashyap</a>
+										<ul>
+											<li>
+												<a href="#" style="color:#19d16d;" data-toggle="tooltip" title="Wife of Roop Lal Kashyap">Satyawati Kashyap</a>
+												<ul>
+													<li>
+														<a href="#">Brijesh Kashyap</a>
+														<ul>
+															<li>
+																<a href="#" style="color:#19d16d;" data-toggle="tooltip" title="Wife of Brijesh Kashyap">VijayLaxmi</a>
+																<ul>
+																	<li>
+																		<a href="#">Salu Kashyap</a>
+																	</li>
+																	<li>
+																		<a href="#">Vishal Kashyap</a>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a href="#">Sarvesh Kashyap</a>
+														<ul>
+															<li>
+																<a href="#" style="color:#19d16d;" data-toggle="tooltip" title="Wife of Sarvesh Kashyap">Seema Kashyap</a>
+																<ul>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Sarvesh Kashyap">Khusbu Kashyap</a>
+																	</li>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Sarvesh Kashyap">Muskan Kashyap</a>
+																	</li>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Sarvesh Kashyap">Yesu Kashyap</a>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a href="#">Indresh Kashyap</a>
+														<ul>
+															<li>
+																<a href="#" style="color:#19d16d;" data-toggle="tooltip" title="Wife of Indresh Kashyap">Archna Kashyap</a>
+																<ul>
+																	<li>
+																		<a href="#" data-toggle="tooltip" title="Daughter of Indresh Kashyap">Khushi Kashyap</a>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+													<li>
+														<a href="#">Rajesh Kashyap</a>
+													</li>
+													<li>
+														<a href="#" data-toggle="tooltip" title="Daughter of Roop Lal Kashyap">Kusum</a>
+														<ul>
+															<li>
+																<a href="#" data-toggle="tooltip" title="Husband of Kusum">Kishan Bahadur</a>
+																<ul>
+																	<li>
+																		<a href="#">Abhishek</a>
+																	</li>
+																	<li>
+																		<a href="#">Anmol</a>
+																	</li>
+																</ul>
+															</li>
+														</ul>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li>
+										<a href="#" style="color:#f26f8e;" data-toggle="tooltip" title="Daughter of Mool Chand">Vidhyawati</a>
+									</li>
+									<li>
+										<a href="#" style="color:#f26f8e;" data-toggle="tooltip" title="Daughter of Mool Chand">Satywati</a>
+									</li>
+								</ul>												
+							</li>
+							<li>
+								<a style="color:#f26f8e;" href="#">Ram Dayal</a>								<!-- Ram Dayal's Family -->
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+		</ul>
+		
+	</div>
+</body>
+</html>

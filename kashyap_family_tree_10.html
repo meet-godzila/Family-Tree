@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Kashyap's Family Tree</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden;color:#222}
+
+/* ── Parallax BG ── */
+.bg-parallax{position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 20% 20%,rgba(124,101,215,.25) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 80%,rgba(237,147,177,.2) 0%,transparent 55%),
+    radial-gradient(ellipse at 60% 10%,rgba(151,196,89,.15) 0%,transparent 45%),
+    linear-gradient(135deg,#1a0533 0%,#2d1060 30%,#0d2a4a 65%,#0a1a2e 100%);
+  will-change:transform;transition:transform .05s linear}
+.bg-parallax::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle 180px at 15% 70%,rgba(100,80,200,.18) 0%,transparent 70%),
+    radial-gradient(circle 120px at 85% 25%,rgba(237,147,177,.15) 0%,transparent 70%),
+    radial-gradient(circle 90px at 50% 50%,rgba(255,255,255,.04) 0%,transparent 70%);
+  animation:floatOrbs 12s ease-in-out infinite alternate}
+@keyframes floatOrbs{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+
+/* ── Sticky search ── */
+#search-bar{position:sticky;top:0;z-index:500;padding:10px 1rem;
+  background:rgba(15,8,40,.8);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.1)}
+.search-wrap{position:relative;max-width:520px;margin:0 auto}
+#search-input{width:100%;padding:10px 40px;border-radius:30px;
+  border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);
+  color:#fff;font-size:14px;outline:none;transition:border-color .2s,background .2s}
+#search-input::placeholder{color:rgba(255,255,255,.4)}
+#search-input:focus{border-color:rgba(174,169,236,.8);background:rgba(255,255,255,.15)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none;opacity:.5}
+#search-clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.5);font-size:18px;cursor:pointer;padding:2px 4px;display:none}
+#search-clear.visible{display:block}
+#search-suggestions{position:absolute;top:calc(100% + 6px);left:0;right:0;
+  background:rgba(20,10,50,.97);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.15);border-radius:14px;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);display:none;z-index:600;max-height:260px;overflow-y:auto}
+#search-suggestions.open{display:block}
+.sugg-item{padding:10px 16px;color:#fff;font-size:13px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+.sugg-item:last-child{border-bottom:none}
+.sugg-item:hover,.sugg-item.active{background:rgba(174,169,236,.25)}
+.sugg-av{width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  border:1.5px solid rgba(255,255,255,.2)}
+.sugg-av.ancestor{background:rgba(174,169,236,.3);border-color:#AFA9EC;color:#ddd}
+.sugg-av.wife{background:rgba(237,147,177,.3);border-color:#ED93B1;color:#fdd}
+.sugg-av.daughter{background:rgba(151,196,89,.3);border-color:#97C459;color:#dfd}
+.sugg-av.default{background:rgba(255,255,255,.1);color:#aaa}
+.sugg-name{flex:1;font-weight:600}.sugg-name em{font-style:normal;color:#AFA9EC}
+.sugg-type{font-size:10px;opacity:.5;white-space:nowrap}
+.sugg-empty{padding:14px 16px;color:rgba(255,255,255,.4);font-size:13px;text-align:center}
+
+/* ── Page ── */
+.page{position:relative;z-index:1;padding:1rem;min-height:100vh}
+header{text-align:center;padding:1.2rem 1rem .8rem;margin-bottom:.5rem}
+h1{font-size:clamp(20px,5vw,32px);font-weight:800;color:#fff;
+  text-shadow:0 2px 16px rgba(124,101,215,.7);letter-spacing:1px;margin-bottom:4px}
+.subtitle{font-size:clamp(11px,2.5vw,13px);color:rgba(255,255,255,.5)}
+
+/* ── Birthday banner ── */
+#bday-banner{display:none;background:linear-gradient(90deg,rgba(237,147,177,.3),rgba(174,169,236,.3));
+  border:1px solid rgba(237,147,177,.4);border-radius:12px;padding:10px 16px;margin-bottom:.8rem;
+  color:#fff;font-size:13px;text-align:center;backdrop-filter:blur(8px)}
+#bday-banner.show{display:block}
+
+/* ── Did you know banner ── */
+#dyk-banner{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 16px;
+  margin-bottom:.8rem;color:rgba(255,255,255,.8);font-size:12px;
+  display:flex;align-items:center;gap:8px;cursor:pointer}
+#dyk-banner:hover{background:rgba(255,255,255,.12)}
+.dyk-icon{font-size:18px;flex-shrink:0}
+#dyk-text{flex:1;line-height:1.4}
+.dyk-next{font-size:11px;opacity:.5;flex-shrink:0}
+
+/* ── Controls & tabs ── */
+.controls{display:flex;gap:8px;margin-bottom:.8rem;flex-wrap:wrap;align-items:center;justify-content:center}
+button.ctrl{font-size:clamp(11px,3vw,13px);padding:8px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);color:#fff;cursor:pointer;min-height:36px;touch-action:manipulation;transition:background .2s}
+button.ctrl:hover,button.ctrl:active{background:rgba(255,255,255,.28)}
+button.ctrl.active-tab{background:rgba(174,169,236,.4);border-color:#AFA9EC}
+.legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.legend span{font-size:clamp(10px,2.5vw,11px);padding:3px 9px;border-radius:10px;white-space:nowrap}
+.leg-a{background:#EEEDFE;border:.5px solid #AFA9EC;color:#3C3489}
+.leg-w{background:#FBEAF0;border:.5px solid #ED93B1;color:#72243E}
+.leg-d{background:#EAF3DE;border:.5px solid #97C459;color:#3B6D11}
+
+/* ── View panels ── */
+.view-panel{display:none}.view-panel.active{display:block}
+
+/* ── Tree ── */
+.tree-outer{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);
+  border-radius:16px;border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 8px 32px rgba(0,0,0,.3);overflow:auto;width:100%;
+  touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+.tree-inner{display:inline-block;min-width:100%;padding:clamp(1rem,3vw,2.5rem);text-align:center}
+.gen-label{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.tree ul{display:flex;flex-direction:row;justify-content:center;padding-top:20px;
+  position:relative;list-style:none;margin:0;padding-left:0}
+.tree ul::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  border-left:1.5px solid rgba(255,255,255,.25);height:20px;width:0}
+.tree li{display:flex;flex-direction:column;align-items:center;padding:0 4px;position:relative}
+.tree li::before,.tree li::after{content:'';position:absolute;top:0;right:50%;
+  border-top:1.5px solid rgba(255,255,255,.25);width:50%;height:20px}
+.tree li::after{right:auto;left:50%;border-left:1.5px solid rgba(255,255,255,.25)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:1.5px solid rgba(255,255,255,.25);border-radius:0 5px 0 0}
+.tree li:first-child::after{border-radius:5px 0 0 0}
+.node-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;z-index:1}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.1);display:block;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.avatar:hover{transform:scale(1.1);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.avatar.ancestor{border-color:#AFA9EC}.avatar.wife{border-color:#ED93B1}.avatar.daughter{border-color:#97C459}
+.avatar-placeholder{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;border:2px solid rgba(255,255,255,.3);user-select:none}
+.avatar-placeholder.ancestor{background:rgba(174,169,236,.3);border-color:#AFA9EC;color:#ddd}
+.avatar-placeholder.wife{background:rgba(237,147,177,.3);border-color:#ED93B1;color:#fdd}
+.avatar-placeholder.daughter{background:rgba(151,196,89,.3);border-color:#97C459;color:#dfd}
+.avatar-placeholder.default{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#aaa}
+.node-box{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;
+  border:.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);
+  font-size:clamp(10px,2.5vw,12px);color:#fff;white-space:nowrap;cursor:default;transition:background .2s}
+.node-box:hover{background:rgba(255,255,255,.2)}
+.node-box.ancestor{background:rgba(174,169,236,.25);border-color:#AFA9EC}
+.node-box.wife{background:rgba(237,147,177,.25);border-color:#ED93B1}
+.node-box.daughter{background:rgba(151,196,89,.25);border-color:#97C459}
+.node-label{cursor:pointer}.node-label:hover{text-decoration:underline;text-underline-offset:2px}
+.deceased-badge{font-size:10px;opacity:.7}
+.bday-badge{font-size:10px}
+.toggle{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.15);cursor:pointer;font-size:10px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;flex-shrink:0;padding:0;line-height:1;touch-action:manipulation;position:relative;transition:background .2s}
+.toggle::after{content:'';position:absolute;top:-8px;left:-8px;right:-8px;bottom:-8px}
+.toggle:hover,.toggle:active{background:rgba(255,255,255,.35)}
+.hidden{display:none!important}
+.node-deceased .avatar-placeholder,.node-deceased .node-box{opacity:.6}
+.node-deceased .node-box{border-style:dashed}
+@keyframes foundPulse{0%{box-shadow:0 0 0 0 rgba(174,169,236,.8)}70%{box-shadow:0 0 0 12px rgba(174,169,236,0)}100%{box-shadow:0 0 0 0 rgba(174,169,236,0)}}
+.node-found .node-box{animation:foundPulse .8s ease 2;border-color:#AFA9EC!important}
+
+/* ── Stats panel ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:1rem}
+.stat-card{background:rgba(255,255,255,.09);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:16px;text-align:center;color:#fff}
+.stat-num{font-size:28px;font-weight:800;color:#AFA9EC}
+.stat-label{font-size:11px;opacity:.6;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.name-freq{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 16px;margin-bottom:1rem;color:#fff}
+.name-freq h3{font-size:13px;opacity:.6;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.freq-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.freq-bar-wrap{flex:1;background:rgba(255,255,255,.1);border-radius:20px;height:8px;overflow:hidden}
+.freq-bar{height:100%;background:linear-gradient(90deg,#AFA9EC,#ED93B1);border-radius:20px;transition:width .5s}
+.freq-name{width:130px;flex-shrink:0}.freq-count{width:24px;text-align:right;opacity:.6;font-size:11px}
+
+/* ── Timeline ── */
+.timeline-wrap{position:relative;padding:1rem 0}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.15);transform:translateX(-50%)}
+.tl-item{display:flex;margin-bottom:20px;position:relative;align-items:flex-start}
+.tl-item:nth-child(odd){flex-direction:row-reverse}
+.tl-dot{position:absolute;left:50%;top:10px;width:12px;height:12px;border-radius:50%;
+  background:#AFA9EC;border:2px solid #fff;transform:translateX(-50%);z-index:2;flex-shrink:0}
+.tl-dot.death{background:#ED93B1}
+.tl-dot.marriage{background:#97C459}
+.tl-card{width:calc(50% - 24px);background:rgba(255,255,255,.09);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;color:#fff;font-size:12px}
+.tl-item:nth-child(odd) .tl-card{margin-right:24px}
+.tl-item:nth-child(even) .tl-card{margin-left:24px}
+.tl-year{font-size:10px;opacity:.5;margin-bottom:2px;text-transform:uppercase}
+.tl-name{font-weight:700;font-size:13px}.tl-event{opacity:.7;margin-top:2px}
+@media(max-width:520px){
+  .tl-item,.tl-item:nth-child(odd){flex-direction:column;padding-left:28px}
+  .tl-line{left:12px}.tl-dot{left:12px}
+  .tl-card,.tl-item:nth-child(odd) .tl-card,.tl-item:nth-child(even) .tl-card{width:100%;margin:0}
+}
+
+/* ── Map ── */
+#map-container{background:rgba(255,255,255,.07);border-radius:16px;border:1px solid rgba(255,255,255,.15);
+  padding:1rem;color:#fff;min-height:300px}
+.map-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:1rem}
+.map-card{background:rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;font-size:12px;color:#fff;
+  display:flex;align-items:center;gap:8px}
+.map-card .mc-icon{font-size:18px;flex-shrink:0}
+.map-card .mc-loc{font-weight:700;font-size:12px}.map-card .mc-names{font-size:11px;opacity:.6;margin-top:2px}
+
+/* ── Contact directory ── */
+.contact-filter{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.contact-filter input{flex:1;min-width:160px;padding:8px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);
+  color:#fff;font-size:13px;outline:none}
+.contact-filter input::placeholder{color:rgba(255,255,255,.4)}
+.contact-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.contact-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:12px 14px;color:#fff;display:flex;align-items:center;gap:10px}
+.cc-av{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:14px;font-weight:700}
+.cc-av.ancestor{background:rgba(174,169,236,.35);color:#ddd}
+.cc-av.wife{background:rgba(237,147,177,.35);color:#fdd}
+.cc-av.daughter{background:rgba(151,196,89,.35);color:#dfd}
+.cc-av.default{background:rgba(255,255,255,.1);color:#aaa}
+.cc-name{font-weight:700;font-size:13px}.cc-info{font-size:11px;opacity:.6;margin-top:2px}
+.cc-phone{font-size:12px;color:#AFA9EC;margin-top:3px}
+.cc-phone a{color:#AFA9EC;text-decoration:none}
+
+/* ── Edit modal ── */
+#edit-modal{display:none;position:fixed;inset:0;z-index:10002;
+  background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:1rem}
+#edit-modal.open{display:flex}
+#edit-inner{background:#1a0f3a;border:1px solid rgba(255,255,255,.15);border-radius:20px;
+  max-width:min(500px,96vw);width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:0 16px 48px rgba(0,0,0,.6);animation:popIn .2s ease;color:#fff}
+.edit-header{padding:1.25rem 1.25rem .75rem;background:rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between}
+.edit-header h3{font-size:16px;font-weight:700}
+.edit-body{padding:1rem 1.25rem}
+.edit-field{margin-bottom:14px}
+.edit-field label{display:block;font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.edit-field input,.edit-field select{width:100%;padding:9px 12px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);
+  color:#fff;font-size:13px;outline:none;transition:border-color .2s}
+.edit-field input:focus,.edit-field select:focus{border-color:#AFA9EC}
+.edit-field select option{background:#1a0f3a;color:#fff}
+.edit-details-list{margin-top:6px}
+.edit-detail-row{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.edit-detail-row input{flex:1;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.07);color:#fff;font-size:12px;outline:none}
+.edit-detail-row input:focus{border-color:#AFA9EC}
+.btn-rm{background:rgba(237,147,177,.3);border:none;color:#fdd;border-radius:6px;
+  padding:4px 8px;cursor:pointer;font-size:12px}
+.btn-add-field{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.2);
+  color:rgba(255,255,255,.6);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12px;
+  width:100%;margin-top:4px;transition:background .2s}
+.btn-add-field:hover{background:rgba(255,255,255,.15)}
+.edit-actions{display:flex;gap:8px;padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,.1)}
+.btn-save{flex:1;padding:10px;border-radius:10px;background:linear-gradient(135deg,#6b52d1,#3b82c4);
+  border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-save:hover{opacity:.9}
+.btn-cancel{padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);color:#fff;font-size:14px;cursor:pointer}
+.export-section{padding:.75rem 1.25rem 1rem;border-top:1px solid rgba(255,255,255,.1)}
+.export-section p{font-size:12px;opacity:.5;margin-bottom:8px}
+.btn-export{padding:8px 16px;border-radius:10px;background:rgba(151,196,89,.25);
+  border:1px solid #97C459;color:#dfd;font-size:12px;cursor:pointer}
+
+/* ── Details modal ── */
+#details-modal{display:none;position:fixed;inset:0;z-index:10001;
+  background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:1rem}
+#details-modal.open{display:flex}
+#details-inner{background:#fff;border-radius:20px;overflow:hidden;
+  max-width:min(440px,95vw);width:100%;box-shadow:0 16px 48px rgba(0,0,0,.5);
+  animation:popIn .22s ease;max-height:90vh;overflow-y:auto}
+.details-header{padding:1.25rem 1.25rem .75rem;background:linear-gradient(135deg,#2d1060,#0d2a4a);
+  color:#fff;display:flex;align-items:center;gap:12px}
+.details-avatar{width:60px;height:60px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:#fff;border:3px solid rgba(255,255,255,.4);overflow:hidden}
+.details-avatar img{width:100%;height:100%;object-fit:cover}
+.details-name{font-size:18px;font-weight:700;margin-bottom:2px}
+.details-type{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:1px}
+.details-body{padding:1rem 1.25rem .5rem}
+.detail-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.detail-row:last-child{border-bottom:none}
+.detail-icon{font-size:16px;flex-shrink:0;width:24px;text-align:center;margin-top:1px}
+.detail-label{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:1px}
+.detail-value{color:#222;font-size:13px}
+.no-details{padding:1rem 0;text-align:center;color:#aaa;font-size:13px}
+.det-actions{display:flex;gap:8px;padding:.75rem 1.25rem .5rem}
+.det-btn{flex:1;padding:9px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600}
+.det-btn.edit-btn{background:linear-gradient(135deg,#6b52d1,#3b82c4);color:#fff}
+.det-btn.sib-btn{background:#f0effe;color:#3C3489}
+#details-close{display:block;width:calc(100% - 2.5rem);margin:.5rem 1.25rem 1rem;
+  padding:10px;background:#f4f0eb;border:1px solid #ddd;border-radius:10px;
+  font-size:14px;color:#555;cursor:pointer}
+
+/* ── Img modal ── */
+#img-modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.75);
+  align-items:center;justify-content:center;padding:1rem}
+#img-modal.open{display:flex}
+#img-modal-inner{background:#fff;border-radius:16px;overflow:hidden;
+  max-width:min(340px,90vw);width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:popIn .2s ease}
+#img-modal-img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+#img-modal-name{padding:10px 14px;font-size:14px;font-weight:600;text-align:center;color:#333;border-top:1px solid #eee}
+#img-modal-close{display:block;width:100%;padding:10px;background:#f4f0eb;border:none;border-top:1px solid #ddd;font-size:14px;color:#666;cursor:pointer}
+
+/* ── Desktop hover preview ── */
+#img-preview{position:fixed;z-index:9999;pointer-events:none;border-radius:12px;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);border:3px solid #fff;background:#fff;
+  transition:opacity .15s;opacity:0;visibility:hidden}
+#img-preview.visible{opacity:1;visibility:visible}
+#img-preview img{width:200px;height:200px;object-fit:cover;display:block}
+#img-preview .preview-name{padding:5px 10px;font-size:12px;font-weight:600;text-align:center;color:#333;border-top:1px solid #eee}
+
+/* ── Sibling highlight ── */
+.node-sibling-hl .node-box{border-color:#97C459!important;box-shadow:0 0 0 2px rgba(151,196,89,.5)}
+
+/* ── Relationship result ── */
+#rel-result{margin-top:12px;padding:12px;background:rgba(174,169,236,.2);border-radius:10px;
+  color:#fff;font-size:13px;display:none;line-height:1.5}
+
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+
+@media(max-width:480px){
+  .page{padding:.5rem}
+  h1{font-size:18px}
+  .tree-inner{padding:1rem .5rem}
+  .tree li{padding:0 3px}
+  .avatar,.avatar-placeholder{width:36px;height:36px;font-size:11px}
+  .node-box{font-size:10px;padding:2px 7px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bg-parallax" id="bgParallax"></div>
+
+<!-- Sticky search -->
+<div id="search-bar">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input id="search-input" type="text" placeholder="Search a family member…" autocomplete="off" spellcheck="false">
+    <button id="search-clear" title="Clear">✕</button>
+    <div id="search-suggestions"></div>
+  </div>
+</div>
+
+<div class="page">
+  <header>
+    <h1>🌳 Kashyap Family Tree</h1>
+    <div class="subtitle">Tap a name to see details • Tap +/− to expand branches</div>
+  </header>
+
+  <!-- Birthday banner -->
+  <div id="bday-banner"></div>
+
+  <!-- Did you know -->
+  <div id="dyk-banner"><div class="dyk-icon">💡</div><div id="dyk-text"></div><div class="dyk-next">tap for next →</div></div>
+
+  <!-- Tab controls -->
+  <div class="controls" id="tab-bar">
+    <button class="ctrl active-tab" onclick="switchTab('tree',this)">🌳 Tree</button>
+    <button class="ctrl" onclick="switchTab('stats',this)">📊 Stats</button>
+    <button class="ctrl" onclick="switchTab('timeline',this)">🗓️ Timeline</button>
+    <button class="ctrl" onclick="switchTab('map',this)">📍 Map</button>
+    <button class="ctrl" onclick="switchTab('contacts',this)">📞 Directory</button>
+  </div>
+  <div class="controls" id="tree-controls" style="display:flex">
+    <button class="ctrl" onclick="setAll(true)">➕ Expand All</button>
+    <button class="ctrl" onclick="setAll(false)">➖ Collapse All</button>
+    <button class="ctrl" onclick="toggleDeceased()">🕊️ Toggle Deceased</button>
+    <button class="ctrl" onclick="clearSiblingHL()">✨ Clear Highlights</button>
+    <div class="legend">
+      <span class="leg-a">Ancestor</span><span class="leg-w">Wife</span><span class="leg-d">Daughter</span>
+    </div>
+  </div>
+
+  <!-- Tree view -->
+  <div id="view-tree" class="view-panel active">
+    <div class="tree-outer"><div class="tree-inner"><div class="tree" id="tree"></div></div></div>
+  </div>
+
+  <!-- Stats view -->
+  <div id="view-stats" class="view-panel">
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="name-freq"><h3>Most common first names</h3><div id="freq-list"></div></div>
+    <!-- Relationship calculator -->
+    <div style="background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1rem;color:#fff;margin-bottom:1rem">
+      <h3 style="font-size:13px;opacity:.6;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">🔗 Relationship Calculator</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="rel-a" style="flex:1;min-width:140px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:13px;outline:none">
+          <option value="">Person A…</option></select>
+        <select id="rel-b" style="flex:1;min-width:140px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:13px;outline:none">
+          <option value="">Person B…</option></select>
+        <button class="ctrl" onclick="calcRelationship()">Find Relation</button>
+      </div>
+      <div id="rel-result"></div>
+    </div>
+  </div>
+
+  <!-- Timeline view -->
+  <div id="view-timeline" class="view-panel">
+    <div class="timeline-wrap"><div class="tl-line"></div><div id="tl-items"></div></div>
+  </div>
+
+  <!-- Map view -->
+  <div id="view-map" class="view-panel">
+    <div id="map-container">
+      <h3 style="font-size:14px;opacity:.7;margin-bottom:4px">📍 Family Locations</h3>
+      <p style="font-size:12px;opacity:.5;margin-bottom:8px">Members with a location in their details</p>
+      <div class="map-list" id="map-list"></div>
+    </div>
+  </div>
+
+  <!-- Contacts view -->
+  <div id="view-contacts" class="view-panel">
+    <div class="contact-filter">
+      <input type="text" id="contact-search" placeholder="🔍  Filter by name or location…" oninput="renderContacts()">
+    </div>
+    <div class="contact-list" id="contact-list"></div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div id="img-preview"><img id="img-preview-img" src="" alt=""><div class="preview-name" id="img-preview-name"></div></div>
+<div id="img-modal" onclick="closeImgModal()">
+  <div id="img-modal-inner" onclick="event.stopPropagation()">
+    <img id="img-modal-img" src="" alt="">
+    <div id="img-modal-name"></div>
+    <button id="img-modal-close" onclick="closeImgModal()">Close</button>
+  </div>
+</div>
+<div id="details-modal" onclick="closeDetails()">
+  <div id="details-inner" onclick="event.stopPropagation()">
+    <div class="details-header">
+      <div class="details-avatar" id="det-avatar"></div>
+      <div><div class="details-name" id="det-name"></div><div class="details-type" id="det-type"></div></div>
+    </div>
+    <div class="details-body" id="det-body"></div>
+    <div class="det-actions">
+      <button class="det-btn edit-btn" id="det-edit-btn" onclick="openEditFromDetails()">✏️ Edit</button>
+      <button class="det-btn sib-btn" id="det-sib-btn" onclick="highlightSiblings()">👥 Show Siblings</button>
+    </div>
+    <button id="details-close" onclick="closeDetails()">Close</button>
+  </div>
+</div>
+<div id="edit-modal" onclick="if(event.target===this)closeEdit()">
+  <div id="edit-inner" onclick="event.stopPropagation()">
+    <div class="edit-header"><h3>✏️ Edit Person</h3><button onclick="closeEdit()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button></div>
+    <div class="edit-body">
+      <div class="edit-field"><label>Name</label><input id="ef-name" type="text"></div>
+      <div class="edit-field"><label>Type</label>
+        <select id="ef-type">
+          <option value="">Regular member</option>
+          <option value="a">Ancestor / Main lineage</option>
+          <option value="w">Wife / Married-in</option>
+          <option value="d">Daughter</option>
+        </select>
+      </div>
+      <div class="edit-field"><label>Note</label><input id="ef-note" type="text" placeholder="e.g. Wife of …"></div>
+      <div class="edit-field"><label>Image path</label><input id="ef-img" type="text" placeholder="images/name.jpg"></div>
+      <div class="edit-field">
+        <label>Details fields</label>
+        <div class="edit-details-list" id="ef-details"></div>
+        <button class="btn-add-field" onclick="addDetailField()">+ Add field</button>
+      </div>
+    </div>
+    <div class="edit-actions">
+      <button class="btn-cancel" onclick="closeEdit()">Cancel</button>
+      <button class="btn-save" onclick="saveEdit()">Save changes</button>
+    </div>
+    <div class="export-section">
+      <p>Export updated data as JSON to paste back into this file</p>
+      <button class="btn-export" onclick="exportData()">⬇️ Export data.json</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/*
+╔══════════════════════════════════════════════════════════════════╗
+║  HOW TO ADD IMAGES: put files in images/ folder, then add       ║
+║    img:"images/name.jpg"  to the person below.                  ║
+║                                                                  ║
+║  HOW TO ADD DETAILS: add details:{} to any person.              ║
+║  Each field: {label:"Born", icon:"🎂", value:"01 Jan 1950"}     ║
+║  Supported keys: born, died, location, job, phone, note, etc.   ║
+║  Add any new key any time — it shows up automatically.          ║
+║                                                                  ║
+║  DECEASED: add  died:{label:"Died",icon:"🕊️",value:"dd mmm yyyy"}║
+║  BIRTHDAY: add  born:{label:"Born",icon:"🎂",value:"dd mmm yyyy"}║
+║  LOCATION: add  location:{label:"Location",icon:"📍",value:"…"} ║
+║  PHONE:    add  phone:{label:"Phone",icon:"📞",value:"+91…"}    ║
+╚══════════════════════════════════════════════════════════════════╝
+*/
+
+let treeData = {name:"Jhunnu Kashyap",t:"a",c:[
+  {name:"Kallu",t:"a",c:[
+    {name:"Dhoundi",t:"a",c:[
+      {name:"Kamle",t:"a"},{name:"Rameshwar",t:"a"},{name:"Ram Nath",t:"a"},{name:"Moti Lal",t:"a"}
+    ]},
+    {name:"Mool Chand",t:"a",c:[
+      {name:"Govind Prasad",t:"a",c:[
+        {name:"Sukhdevi Kashyap",t:"a",c:[
+          {name:"Rameshwar Dayal Kashyap",t:"a",c:[
+            {name:"Basanti Kashyap",t:"w",note:"Wife of Rameshwar Dayal Kashyap",c:[
+              {name:"Vishnu Dayal Kashyap",c:[{name:"Guddi Kashyap",t:"w",note:"Wife of Vishnu Dayal Kashyap"}]},
+              {name:"Kake"},{name:"Girija Kashyap"}
+            ]}
+          ]},
+          {name:"Shri Ram Kashyap",c:[
+            {name:"Uma",t:"w",note:"Wife of Shri Ram Kashyap",c:[
+              {name:"Rakesh Kashyap",c:[{name:"Usha Kashyap",t:"w",note:"Wife of Rakesh Kashyap",c:[{name:"Harshit Kashyap"}]}]},
+              {name:"Mukesh Kashyap",c:[{name:"Ragini Kashyap",t:"w",note:"Wife of Mukesh Kashyap",c:[{name:"Arpit Kashyap"}]}]},
+              {name:"Shyama",t:"d",note:"Daughter of Shri Ram Kashyap",c:[{name:"Brijesh",c:[{name:"Sandeep"},{name:"Salil"}]}]}
+            ]}
+          ]},
+          {name:"Radhey Shyam Kashyap",t:"a",c:[
+            {name:"Kaushlya Kashyap",t:"a",note:"Wife of Radhey Shyam Kashyap",c:[
+              {name:"Ram Kripal Kashyap",c:[
+                {name:"Aarti Kashyap",t:"w",note:"Wife of Ram Kripal Kashyap",c:[
+                  {name:"Keshav Kashyap",c:[{name:"Shivani Kashyap",t:"w",note:"Wife of Keshav Kashyap",c:[{name:"Abhimanyu Kashyap"},{name:"Lakhan Kashyap"}]}]},
+                  {name:"Jyoti Kashyap",t:"d",note:"Daughter of Ram Kripal Kashyap"}
+                ]}
+              ]},
+              {name:"Shyam Sunder Kashyap",
+               details:{born:{label:"Born",icon:"🎂",value:"12 Jun 1958"},location:{label:"Location",icon:"📍",value:"Lucknow, UP"},job:{label:"Occupation",icon:"💼",value:"Government Service"}},
+               c:[{name:"Baleshwari Kashyap",t:"w",note:"Wife of Shyam Sunder Kashyap",c:[
+                  {name:"Gaurav Kashyap",details:{location:{label:"Location",icon:"📍",value:"Lucknow, UP"}},c:[{name:"Vandana Kashyap",t:"w",note:"Wife of Gaurav Kashyap"}]},
+                  {name:"Vickey Kashyap",details:{location:{label:"Location",icon:"📍",value:"Lucknow, UP"}},c:[{name:"Priyanka Kashyap",t:"w",note:"Wife of Vickey Kashyap"}]}
+               ]}]},
+              {name:"Deen Dayal Kashyap",c:[{name:"Reena Kashyap",t:"w",note:"Wife of Deen Dayal Kashyap",c:[{name:"Rohit Kashyap"},{name:"Sahil Kashyap"}]}]},
+              {name:"Vinod Kumar Kashyap",c:[{name:"Shobha Kashyap",t:"w",note:"Wife of Vinod Kumar Kashyap",c:[{name:"Roshni Kashyap",t:"d"},{name:"Prayan Kashyap"},{name:"Aryan Kashyap"}]}]},
+              {name:"Suman Kashyap",t:"d",note:"Daughter of Radhey Shyam Kashyap"}
+            ]}
+          ]}
+        ]}
+      ]},
+      {name:"Neksu Kashyap",t:"a",c:[
+        {name:"Triveni Kashyap",t:"a",c:[
+          {name:"Mohan Lal Kashyap",c:[{name:"Sudama Kashyap",t:"w",note:"Wife of Mohan Lal Kashyap",c:[
+            {name:"Manoj Kumar",c:[{name:"Babli Kashyap",t:"w",c:[{name:"Komal Kashyap",t:"d"}]}]},
+            {name:"Raju Kashyap",c:[{name:"Gunjan Kashyap",t:"w"}]},
+            {name:"Pawan Kumar Kashyap",c:[{name:"Pooja Kashyap",t:"w",c:[{name:"Sangeeta Kashyap",t:"d"}]}]}
+          ]}]},
+          {name:"Dhruv Kashyap",t:"a",c:[{name:"Pushpa Kashyap",t:"w"}]},
+          {name:"Kishore Kashyap",t:"a",c:[{name:"Rajeshwari Kashyap",t:"w",c:[
+            {name:"Sanil Kumar"},{name:"Lakhan Kashyap"},{name:"Sachin Kashyap"},{name:"Soniya Kashyap",t:"d"}
+          ]}]}
+        ]}
+      ]},
+      {name:"Ram Lal Kashyap",c:[{name:"Lali",t:"w",note:"Wife of Ram Lal Kashyap",c:[
+        {name:"Arun Kashyap",c:[{name:"Tara Kashyap",t:"w",c:[
+          {name:"Vijay Kashyap",c:[{name:"Jaya Kashyap",t:"w",c:[{name:"Prinjwel Kashyap",t:"d"}]}]},
+          {name:"Vivek Kashyap"},{name:"Archana Kashyap",t:"d"},{name:"Anjana Kashyap",t:"d"},{name:"Kalpana Kashyap",t:"a"}
+        ]}]},
+        {name:"Nirmala Kashyap",t:"a"},{name:"Meera Kashyap",t:"d",c:[{name:"Amar"},{name:"Asu"}]},
+        {name:"Santosh Kashyap",t:"d",c:[{name:"Adrsh"},{name:"Puppy"},{name:"Pinki"},{name:"Reeta"},{name:"Reena"}]},
+        {name:"Manorama Kashyap",t:"d",c:[{name:"Vikram"},{name:"Adish"},{name:"B Indu"},{name:"Neha"},{name:"Kirti"}]},
+        {name:"Ravendri",t:"d",c:[{name:"Shiva"}]}
+      ]}]},
+      {name:"Ram Prasad Kashyap",t:"a",c:[{name:"Ketuki Kashyap",t:"a",c:[
+        {name:"Anil Kumar Kashyap",t:"a"},{name:"Laxmi Kashyap",t:"d"},{name:"Saraswati",t:"d"},
+        {name:"Saroj Kashyap",t:"d"},{name:"Sakuntla Kashyap",t:"d"}
+      ]}]},
+      {name:"Roop Lal Kashyap",t:"a",c:[{name:"Satyawati Kashyap",t:"w",c:[
+        {name:"Brijesh Kashyap",c:[{name:"VijayLaxmi",t:"w",c:[{name:"Salu Kashyap"},{name:"Vishal Kashyap"}]}]},
+        {name:"Sarvesh Kashyap",c:[{name:"Seema Kashyap",t:"w",c:[{name:"Khusbu Kashyap",t:"d"},{name:"Muskan Kashyap",t:"d"},{name:"Yesu Kashyap",t:"d"}]}]},
+        {name:"Indresh Kashyap",c:[{name:"Archna Kashyap",t:"w",c:[{name:"Khushi Kashyap",t:"d"}]}]},
+        {name:"Rajesh Kashyap"},
+        {name:"Kusum",t:"d",c:[{name:"Kishan Bahadur",c:[{name:"Abhishek"},{name:"Anmol"}]}]}
+      ]}]},
+      {name:"Vidhyawati",t:"a",note:"Daughter of Mool Chand"},
+      {name:"Satywati",t:"a",note:"Daughter of Mool Chand"}
+    ]},
+    {name:"Ram Dayal",t:"a"}
+  ]}
+]};
+
+/* ══════════════════════════════
+   HELPERS
+══════════════════════════════ */
+function tc(t){return t==="a"?"ancestor":t==="w"?"wife":t==="d"?"daughter":"default"}
+function tl(t){return t==="a"?"Main Lineage":t==="w"?"Wife / Married-in":t==="d"?"Daughter":"Member"}
+function ini(name){return name.trim().split(/\s+/).map(w=>w[0].toUpperCase()).slice(0,2).join("")}
+const isTouch=()=>window.matchMedia("(hover:none)").matches||("ontouchstart" in window);
+
+function parseDate(str){
+  if(!str)return null;
+  const d=new Date(str);
+  return isNaN(d)?null:d;
+}
+function isDeceased(node){
+  return !!(node.details && node.details.died && node.details.died.value);
+}
+function getBirthday(node){
+  if(!node.details||!node.details.born)return null;
+  return parseDate(node.details.born.value);
+}
+
+/* Flatten tree */
+function flatten(node,arr=[]){arr.push(node);if(node.c)node.c.forEach(c=>flatten(c,arr));return arr}
+const allNodes=()=>flatten(treeData);
+
+/* Parent map */
+function buildParentMap(node,map={},parent=null){
+  map[node.name]=parent;
+  if(node.c)node.c.forEach(c=>buildParentMap(c,map,node));
+  return map;
+}
+
+/* Siblings */
+function getSiblings(node,parentMap){
+  const p=parentMap[node.name];
+  if(!p||!p.c)return[];
+  return p.c.filter(s=>s.name!==node.name);
+}
+
+/* Ancestors list */
+function getAncestors(node,parentMap){
+  const path=[];let cur=node;
+  while(parentMap[cur.name]){cur=parentMap[cur.name];path.push(cur)}
+  return path;
+}
+
+/* Relationship */
+function findRelationship(nameA,nameB){
+  const pm=buildParentMap(treeData);
+  const all=allNodes();
+  const nA=all.find(n=>n.name===nameA);
+  const nB=all.find(n=>n.name===nameB);
+  if(!nA||!nB)return"Could not find one or both people.";
+  if(nameA===nameB)return"That's the same person!";
+  function ancestors(node){const a=[];let c=node;while(pm[c.name]){c=pm[c.name];a.push(c)}return a}
+  const aA=ancestors(nA),aB=ancestors(nB);
+  // Direct descendant?
+  if(aB.some(n=>n.name===nameA))return`${nameB} is a descendant of ${nameA}.`;
+  if(aA.some(n=>n.name===nameB))return`${nameA} is a descendant of ${nameB}.`;
+  // Find LCA
+  for(let i=0;i<aA.length;i++){
+    const lca=aA[i];
+    const jIdx=aB.findIndex(n=>n.name===lca.name);
+    if(jIdx>=0){
+      const genA=i+1,genB=jIdx+1;
+      if(genA===1&&genB===1)return`${nameA} and ${nameB} are siblings (both children of ${lca.name}).`;
+      if(genA===1)return`${nameA} is the ${genB===2?"aunt/uncle":"ancestor"} of ${nameB}.`;
+      if(genB===1)return`${nameB} is the ${genA===2?"aunt/uncle":"ancestor"} of ${nameA}.`;
+      const deg=Math.min(genA,genB)-1;
+      const rem=Math.abs(genA-genB);
+      const ordinal=["","first","second","third","fourth","fifth"][deg]||`${deg}th`;
+      const remStr=rem>0?` ${rem} time${rem>1?"s":""} removed`:"";
+      return`${nameA} and ${nameB} are ${ordinal} cousins${remStr}. (Common ancestor: ${lca.name})`;
+    }
+  }
+  return"No direct family relationship found in this tree.";
+}
+
+/* ══════════════════════════════
+   BUILD TREE DOM
+══════════════════════════════ */
+const searchIndex=[];
+function buildNode(node,isRoot=false){
+  const li=document.createElement("li");
+  const hasKids=node.c&&node.c.length>0;
+  const cls=tc(node.t||"");
+  const deceased=isDeceased(node);
+  if(deceased)li.classList.add("node-deceased");
+  li._nodeData=node;
+
+  const wrap=document.createElement("div");wrap.className="node-wrap";
+
+  if(node.img){
+    const img=document.createElement("img");img.className="avatar "+cls;
+    img.src=node.img;img.alt=node.name;img.title=node.note||node.name;
+    img.addEventListener("click",e=>{e.stopPropagation();openImgModal(node.img,node.name)});
+    wrap.appendChild(img);
+  }else{
+    const ph=document.createElement("div");ph.className="avatar-placeholder "+cls;
+    ph.textContent=ini(node.name);ph.title=node.note||node.name;wrap.appendChild(ph);
+  }
+
+  const box=document.createElement("div");box.className="node-box "+cls;
+  const ns=document.createElement("span");ns.className="node-label";ns.textContent=node.name;
+  ns.title="Click for details";
+  ns.addEventListener("click",e=>{e.stopPropagation();currentNode=node;currentLi=li;openDetails(node)});
+  box.appendChild(ns);
+  if(deceased){const d=document.createElement("span");d.className="deceased-badge";d.textContent="🕊️";box.appendChild(d)}
+  // birthday this month?
+  const bd=getBirthday(node);
+  if(bd&&bd.getMonth()===new Date().getMonth()){const b=document.createElement("span");b.className="bday-badge";b.textContent="🎂";box.appendChild(b)}
+
+  let childList=null;
+  if(hasKids){
+    childList=document.createElement("ul");
+    node.c.forEach(ch=>childList.appendChild(buildNode(ch,false)));
+    if(!isRoot)childList.classList.add("hidden");
+    const tog=document.createElement("button");tog.className="toggle";tog.textContent=isRoot?"−":"+";
+    tog.addEventListener("click",e=>{e.stopPropagation();const open=tog.textContent==="−";tog.textContent=open?"+":"−";childList.classList.toggle("hidden",open)});
+    box.appendChild(tog);
+  }
+  wrap.appendChild(box);li.appendChild(wrap);if(childList)li.appendChild(childList);
+
+  searchIndex.push({node,liEl:li,ancestors:[]});// ancestors filled below
+  return li;
+}
+
+// Build and fill ancestor refs
+function buildIndex(node,liEl,ancestors=[]){
+  const entry=searchIndex.find(e=>e.liEl===liEl);if(entry)entry.ancestors=[...ancestors];
+  if(node.c){
+    const childLis=liEl.querySelectorAll(":scope > ul > li");
+    node.c.forEach((ch,i)=>{if(childLis[i])buildIndex(ch,childLis[i],[...ancestors,liEl])});
+  }
+}
+
+const rootUl=document.createElement("ul");rootUl.style.paddingTop="0";
+rootUl.appendChild(buildNode(treeData,true));
+document.getElementById("tree").appendChild(rootUl);
+buildIndex(treeData,rootUl.querySelector(":scope > li"));
+
+/* ══════════════════════════════
+   TREE CONTROLS
+══════════════════════════════ */
+function setAll(expand){
+  document.querySelectorAll(".toggle").forEach(tog=>{
+    const open=tog.textContent==="−";
+    if(expand&&!open){tog.textContent="−";const ul=tog.closest("li").querySelector(":scope > ul");if(ul)ul.classList.remove("hidden")}
+    else if(!expand&&open){tog.textContent="+";const ul=tog.closest("li").querySelector(":scope > ul");if(ul)ul.classList.add("hidden")}
+  });
+}
+
+let showDeceased=true;
+function toggleDeceased(){
+  showDeceased=!showDeceased;
+  document.querySelectorAll(".node-deceased").forEach(li=>{li.style.display=showDeceased?"":"none"});
+}
+
+let sibHL=[];
+function clearSiblingHL(){sibHL.forEach(li=>li.classList.remove("node-sibling-hl"));sibHL=[]}
+
+/* ══════════════════════════════
+   DETAILS PANEL
+══════════════════════════════ */
+let currentNode=null,currentLi=null;
+function openDetails(node){
+  const cls=tc(node.t||"");
+  const av=document.getElementById("det-avatar");
+  av.innerHTML="";av.style.background="";
+  if(node.img){const img=document.createElement("img");img.src=node.img;img.alt=node.name;av.appendChild(img)}
+  else{av.textContent=ini(node.name);const cols={ancestor:"rgba(174,169,236,.4)",wife:"rgba(237,147,177,.4)",daughter:"rgba(151,196,89,.4)",default:"rgba(255,255,255,.15)"};av.style.background=cols[cls]||cols.default}
+  document.getElementById("det-name").textContent=node.name;
+  document.getElementById("det-type").textContent=tl(node.t||"")+(node.note?" · "+node.note:"");
+  const body=document.getElementById("det-body");body.innerHTML="";
+  if(node.details&&Object.keys(node.details).length>0){
+    Object.values(node.details).forEach(f=>{
+      if(!f.value)return;
+      const row=document.createElement("div");row.className="detail-row";
+      row.innerHTML=`<div class="detail-icon">${f.icon||"ℹ️"}</div><div><div class="detail-label">${f.label||""}</div><div class="detail-value">${f.value}</div></div>`;
+      body.appendChild(row);
+    });
+  }else{body.innerHTML='<div class="no-details">No details yet.<br><small>Click Edit to add info.</small></div>'}
+  document.getElementById("details-modal").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeDetails(){document.getElementById("details-modal").classList.remove("open");document.body.style.overflow=""}
+
+function highlightSiblings(){
+  closeDetails();
+  clearSiblingHL();
+  if(!currentNode)return;
+  const pm=buildParentMap(treeData);
+  const sibs=getSiblings(currentNode,pm);
+  sibs.forEach(s=>{
+    const entry=searchIndex.find(e=>e.node.name===s.name);
+    if(entry){entry.liEl.classList.add("node-sibling-hl");sibHL.push(entry.liEl);
+      // expand to show
+      entry.ancestors.forEach(al=>{const ul=al.querySelector(":scope > ul");const t=al.querySelector(":scope > .node-wrap > .node-box > .toggle");if(ul&&ul.classList.contains("hidden")){ul.classList.remove("hidden");if(t)t.textContent="−"}});
+    }
+  });
+  if(sibs.length===0)alert("No siblings found.");
+}
+
+/* ══════════════════════════════
+   EDIT MODAL
+══════════════════════════════ */
+let editingNode=null;
+function openEditFromDetails(){
+  closeDetails();
+  openEdit(currentNode);
+}
+function openEdit(node){
+  editingNode=node;
+  document.getElementById("ef-name").value=node.name||"";
+  document.getElementById("ef-type").value=node.t||"";
+  document.getElementById("ef-note").value=node.note||"";
+  document.getElementById("ef-img").value=node.img||"";
+  renderEditDetails(node.details||{});
+  document.getElementById("edit-modal").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function renderEditDetails(details){
+  const cont=document.getElementById("ef-details");cont.innerHTML="";
+  Object.entries(details).forEach(([key,f])=>{
+    addDetailField(key,f.icon||"",f.label||"",f.value||"");
+  });
+}
+function addDetailField(key="",icon="",label="",value=""){
+  const cont=document.getElementById("ef-details");
+  const row=document.createElement("div");row.className="edit-detail-row";
+  row.innerHTML=`
+    <input placeholder="key" value="${key}" class="ef-dk" style="width:80px;flex:none">
+    <input placeholder="icon" value="${icon}" class="ef-di" style="width:46px;flex:none">
+    <input placeholder="Label" value="${label}" class="ef-dl">
+    <input placeholder="Value" value="${value}" class="ef-dv">
+    <button class="btn-rm" onclick="this.parentElement.remove()">✕</button>`;
+  cont.appendChild(row);
+}
+function saveEdit(){
+  if(!editingNode)return;
+  editingNode.name=document.getElementById("ef-name").value.trim()||editingNode.name;
+  editingNode.t=document.getElementById("ef-type").value||undefined;
+  editingNode.note=document.getElementById("ef-note").value.trim()||undefined;
+  editingNode.img=document.getElementById("ef-img").value.trim()||undefined;
+  const rows=document.querySelectorAll("#ef-details .edit-detail-row");
+  const details={};
+  rows.forEach(row=>{
+    const k=row.querySelector(".ef-dk").value.trim();
+    const ic=row.querySelector(".ef-di").value.trim();
+    const lb=row.querySelector(".ef-dl").value.trim();
+    const vl=row.querySelector(".ef-dv").value.trim();
+    if(k&&vl)details[k]={icon:ic,label:lb,value:vl};
+  });
+  editingNode.details=Object.keys(details).length?details:undefined;
+  closeEdit();
+  // Rebuild tree
+  searchIndex.length=0;
+  document.getElementById("tree").innerHTML="";
+  const ru=document.createElement("ul");ru.style.paddingTop="0";
+  ru.appendChild(buildNode(treeData,true));
+  document.getElementById("tree").appendChild(ru);
+  buildIndex(treeData,ru.querySelector(":scope > li"));
+  renderStats();renderTimeline();renderMap();renderContacts();renderBirthdays();renderDyk();
+}
+function closeEdit(){document.getElementById("edit-modal").classList.remove("open");document.body.style.overflow=""}
+function exportData(){
+  const blob=new Blob([JSON.stringify(treeData,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kashyap_data.json";a.click();
+}
+
+/* ══════════════════════════════
+   IMG MODAL
+══════════════════════════════ */
+function openImgModal(src,name){document.getElementById("img-modal-img").src=src;document.getElementById("img-modal-name").textContent=name;document.getElementById("img-modal").classList.add("open");document.body.style.overflow="hidden"}
+function closeImgModal(){document.getElementById("img-modal").classList.remove("open");document.body.style.overflow=""}
+
+/* ══════════════════════════════
+   HOVER PREVIEW
+══════════════════════════════ */
+const preview=document.getElementById("img-preview");
+const previewImg=document.getElementById("img-preview-img");
+const previewNameEl=document.getElementById("img-preview-name");
+const OFFSET=16;
+function posPreview(e){const pw=226,ph=240;let x=e.clientX+OFFSET,y=e.clientY+OFFSET;if(x+pw>window.innerWidth)x=e.clientX-pw-OFFSET;if(y+ph>window.innerHeight)y=e.clientY-ph-OFFSET;preview.style.left=x+"px";preview.style.top=y+"px"}
+if(!isTouch()){
+  document.addEventListener("mouseover",e=>{const img=e.target.closest("img.avatar");if(img){previewImg.src=img.src;previewNameEl.textContent=img.alt||"";preview.classList.add("visible");posPreview(e)}});
+  document.addEventListener("mousemove",e=>{if(preview.classList.contains("visible"))posPreview(e)});
+  document.addEventListener("mouseout",e=>{if(e.target.closest("img.avatar"))preview.classList.remove("visible")});
+}
+
+/* ══════════════════════════════
+   SEARCH
+══════════════════════════════ */
+const searchInput=document.getElementById("search-input");
+const searchClear=document.getElementById("search-clear");
+const suggs=document.getElementById("search-suggestions");
+let activeIdx=-1,lastFoundLi=null;
+
+function getMatches(q){if(!q.trim())return[];const ql=q.toLowerCase();return searchIndex.filter(e=>e.node.name.toLowerCase().includes(ql)).slice(0,10)}
+function hlName(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i===-1)return name;return name.slice(0,i)+"<em>"+name.slice(i,i+q.length)+"</em>"+name.slice(i+q.length)}
+function renderSuggs(q){
+  suggs.innerHTML="";activeIdx=-1;
+  if(!q.trim()){suggs.classList.remove("open");return}
+  const matches=getMatches(q);
+  if(!matches.length){suggs.innerHTML='<div class="sugg-empty">No results</div>';suggs.classList.add("open");return}
+  matches.forEach(m=>{
+    const div=document.createElement("div");div.className="sugg-item";
+    div.innerHTML=`<div class="sugg-av ${tc(m.node.t||"")}">${ini(m.node.name)}</div><div class="sugg-name">${hlName(m.node.name,q)}</div><div class="sugg-type">${tl(m.node.t||"")}</div>`;
+    div.addEventListener("mousedown",e=>{e.preventDefault();selectResult(m)});
+    suggs.appendChild(div);
+  });
+  suggs.classList.add("open");
+}
+function selectResult(match){
+  suggs.classList.remove("open");searchInput.value=match.node.name;searchClear.classList.add("visible");
+  if(lastFoundLi)lastFoundLi.classList.remove("node-found");
+  match.ancestors.forEach(al=>{const ul=al.querySelector(":scope > ul");const t=al.querySelector(":scope > .node-wrap > .node-box > .toggle");if(ul&&ul.classList.contains("hidden")){ul.classList.remove("hidden");if(t)t.textContent="−"}});
+  const tu=match.liEl.querySelector(":scope > ul");const tt=match.liEl.querySelector(":scope > .node-wrap > .node-box > .toggle");
+  if(tu&&tu.classList.contains("hidden")){tu.classList.remove("hidden");if(tt)tt.textContent="−"}
+  match.liEl.classList.add("node-found");lastFoundLi=match.liEl;
+  // switch to tree tab
+  switchTab("tree",document.querySelector("#tab-bar button"));
+  setTimeout(()=>{const w=match.liEl.querySelector(".node-wrap");if(w)w.scrollIntoView({behavior:"smooth",block:"center",inline:"center"})},120);
+}
+searchInput.addEventListener("input",e=>{const q=e.target.value;searchClear.classList.toggle("visible",q.length>0);renderSuggs(q)});
+searchInput.addEventListener("keydown",e=>{
+  const items=suggs.querySelectorAll(".sugg-item");
+  if(e.key==="ArrowDown"){e.preventDefault();activeIdx=Math.min(activeIdx+1,items.length-1);items.forEach((el,i)=>el.classList.toggle("active",i===activeIdx))}
+  else if(e.key==="ArrowUp"){e.preventDefault();activeIdx=Math.max(activeIdx-1,0);items.forEach((el,i)=>el.classList.toggle("active",i===activeIdx))}
+  else if(e.key==="Enter"){e.preventDefault();const m=getMatches(searchInput.value);const t=activeIdx>=0?m[activeIdx]:m[0];if(t)selectResult(t)}
+  else if(e.key==="Escape"){suggs.classList.remove("open");searchInput.blur()}
+});
+searchInput.addEventListener("focus",()=>{if(searchInput.value)renderSuggs(searchInput.value)});
+searchClear.addEventListener("click",()=>{searchInput.value="";searchClear.classList.remove("visible");suggs.classList.remove("open");if(lastFoundLi){lastFoundLi.classList.remove("node-found");lastFoundLi=null}searchInput.focus()});
+document.addEventListener("click",e=>{if(!e.target.closest("#search-bar"))suggs.classList.remove("open")});
+
+/* ══════════════════════════════
+   TABS
+══════════════════════════════ */
+function switchTab(id,btn){
+  document.querySelectorAll(".view-panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById("view-"+id).classList.add("active");
+  document.querySelectorAll("#tab-bar .ctrl").forEach(b=>b.classList.remove("active-tab"));
+  if(btn)btn.classList.add("active-tab");
+  document.getElementById("tree-controls").style.display=id==="tree"?"flex":"none";
+  if(id==="stats")renderStats();
+  if(id==="timeline")renderTimeline();
+  if(id==="map")renderMap();
+  if(id==="contacts")renderContacts();
+}
+
+/* ══════════════════════════════
+   STATS
+══════════════════════════════ */
+function renderStats(){
+  const nodes=allNodes();
+  const total=nodes.length;
+  const deceased=nodes.filter(isDeceased).length;
+  const living=total-deceased;
+  // generations
+  function depth(n){return n.c&&n.c.length?1+Math.max(...n.c.map(depth)):1}
+  const gens=depth(treeData);
+  // locations
+  const locs=new Set(nodes.filter(n=>n.details&&n.details.location&&n.details.location.value).map(n=>n.details.location.value));
+  document.getElementById("stats-grid").innerHTML=`
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total Members</div></div>
+    <div class="stat-card"><div class="stat-num">${living}</div><div class="stat-label">Living</div></div>
+    <div class="stat-card"><div class="stat-num">${deceased}</div><div class="stat-label">Deceased 🕊️</div></div>
+    <div class="stat-card"><div class="stat-num">${gens}</div><div class="stat-label">Generations</div></div>
+    <div class="stat-card"><div class="stat-num">${locs.size}</div><div class="stat-label">Locations</div></div>
+    <div class="stat-card"><div class="stat-num">${nodes.filter(n=>n.c&&n.c.length).length}</div><div class="stat-label">Have Children</div></div>`;
+  // Name frequency
+  const freq={};
+  nodes.forEach(n=>{const fn=n.name.trim().split(/\s+/)[0];freq[fn]=(freq[fn]||0)+1});
+  const sorted=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const max=sorted[0]?sorted[0][1]:1;
+  document.getElementById("freq-list").innerHTML=sorted.map(([name,count])=>`
+    <div class="freq-row">
+      <div class="freq-name">${name}</div>
+      <div class="freq-bar-wrap"><div class="freq-bar" style="width:${(count/max*100).toFixed(0)}%"></div></div>
+      <div class="freq-count">${count}</div>
+    </div>`).join("");
+  // Populate relationship selectors
+  const opts=nodes.map(n=>`<option value="${n.name}">${n.name}</option>`).join("");
+  ["rel-a","rel-b"].forEach(id=>{const el=document.getElementById(id);const v=el.value;el.innerHTML='<option value="">Select…</option>'+opts;el.value=v});
+}
+
+function calcRelationship(){
+  const a=document.getElementById("rel-a").value;
+  const b=document.getElementById("rel-b").value;
+  const res=document.getElementById("rel-result");
+  if(!a||!b){res.style.display="none";return}
+  res.style.display="block";
+  res.textContent=findRelationship(a,b);
+}
+
+/* ══════════════════════════════
+   TIMELINE
+══════════════════════════════ */
+function renderTimeline(){
+  const nodes=allNodes();
+  const events=[];
+  nodes.forEach(n=>{
+    if(n.details){
+      if(n.details.born&&n.details.born.value){const d=parseDate(n.details.born.value);events.push({year:d?d.getFullYear():n.details.born.value,name:n.name,event:"Born",type:"birth",date:n.details.born.value})}
+      if(n.details.died&&n.details.died.value){const d=parseDate(n.details.died.value);events.push({year:d?d.getFullYear():n.details.died.value,name:n.name,event:"Died",type:"death",date:n.details.died.value})}
+      if(n.details.married&&n.details.married.value){const d=parseDate(n.details.married.value);events.push({year:d?d.getFullYear():n.details.married.value,name:n.name,event:"Married",type:"marriage",date:n.details.married.value})}
+    }
+  });
+  events.sort((a,b)=>String(a.year).localeCompare(String(b.year)));
+  if(!events.length){document.getElementById("tl-items").innerHTML='<p style="color:rgba(255,255,255,.4);text-align:center;padding:2rem;font-size:13px">No dates added yet.<br>Add born/died/married fields in details to see them here.</p>';return}
+  document.getElementById("tl-items").innerHTML=events.map(e=>`
+    <div class="tl-item">
+      <div class="tl-dot ${e.type}"></div>
+      <div class="tl-card">
+        <div class="tl-year">${e.year}</div>
+        <div class="tl-name">${e.name}</div>
+        <div class="tl-event">${e.type==="birth"?"🎂":e.type==="death"?"🕊️":"💍"} ${e.event} ${e.date?`· ${e.date}`:""}</div>
+      </div>
+    </div>`).join("");
+}
+
+/* ══════════════════════════════
+   MAP (location list)
+══════════════════════════════ */
+function renderMap(){
+  const nodes=allNodes();
+  const locMap={};
+  nodes.forEach(n=>{if(n.details&&n.details.location&&n.details.location.value){const loc=n.details.location.value;if(!locMap[loc])locMap[loc]=[];locMap[loc].push(n.name)}});
+  if(!Object.keys(locMap).length){document.getElementById("map-list").innerHTML='<p style="color:rgba(255,255,255,.4);font-size:13px">No locations added yet.<br>Add a location field in details.</p>';return}
+  document.getElementById("map-list").innerHTML=Object.entries(locMap).map(([loc,names])=>`
+    <div class="map-card">
+      <div class="mc-icon">📍</div>
+      <div><div class="mc-loc">${loc}</div><div class="mc-names">${names.slice(0,4).join(", ")}${names.length>4?` +${names.length-4} more`:""}</div></div>
+    </div>`).join("");
+}
+
+/* ══════════════════════════════
+   CONTACTS
+══════════════════════════════ */
+function renderContacts(){
+  const nodes=allNodes();
+  const q=(document.getElementById("contact-search").value||"").toLowerCase();
+  const filtered=nodes.filter(n=>{
+    if(!n.details)return false;
+    const hasContact=n.details.phone||n.details.location||n.details.born;
+    if(!hasContact)return false;
+    if(!q)return true;
+    const loc=(n.details.location&&n.details.location.value)||"";
+    return n.name.toLowerCase().includes(q)||loc.toLowerCase().includes(q);
+  });
+  if(!filtered.length){document.getElementById("contact-list").innerHTML='<p style="color:rgba(255,255,255,.4);font-size:13px;padding:.5rem">No contacts with details found. Add phone/location fields.</p>';return}
+  document.getElementById("contact-list").innerHTML=filtered.map(n=>{
+    const cls=tc(n.t||"");
+    const loc=n.details&&n.details.location?n.details.location.value:"";
+    const phone=n.details&&n.details.phone?n.details.phone.value:"";
+    return`<div class="contact-card">
+      <div class="cc-av ${cls}">${n.img?`<img src="${n.img}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:ini(n.name)}</div>
+      <div>
+        <div class="cc-name">${n.name}</div>
+        <div class="cc-info">${loc||tl(n.t||"")}</div>
+        ${phone?`<div class="cc-phone"><a href="tel:${phone}">${phone}</a></div>`:""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/* ══════════════════════════════
+   BIRTHDAY BANNER
+══════════════════════════════ */
+function renderBirthdays(){
+  const now=new Date();const thisMonth=now.getMonth();const today=now.getDate();
+  const bdays=allNodes().filter(n=>{const bd=getBirthday(n);return bd&&bd.getMonth()===thisMonth});
+  if(!bdays.length)return;
+  const todayBdays=bdays.filter(n=>{const bd=getBirthday(n);return bd&&bd.getDate()===today});
+  const banner=document.getElementById("bday-banner");
+  if(todayBdays.length){banner.innerHTML=`🎉 Happy Birthday today: <strong>${todayBdays.map(n=>n.name).join(", ")}</strong>! 🎂`;banner.classList.add("show")}
+  else{banner.innerHTML=`🎂 Birthdays this month: <strong>${bdays.map(n=>n.name).join(", ")}</strong>`;banner.classList.add("show")}
+}
+
+/* ══════════════════════════════
+   DID YOU KNOW
+══════════════════════════════ */
+function renderDyk(){
+  const nodes=allNodes();
+  const total=nodes.length;
+  function depth(n){return n.c&&n.c.length?1+Math.max(...n.c.map(depth)):1}
+  const gens=depth(treeData);
+  const locs=new Set(nodes.filter(n=>n.details&&n.details.location&&n.details.location.value).map(n=>n.details.location.value));
+  const freq={};nodes.forEach(n=>{const fn=n.name.trim().split(/\s+/)[0];freq[fn]=(freq[fn]||0)+1});
+  const topName=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];
+  const facts=[
+    `The Kashyap family has <strong>${total}</strong> members across <strong>${gens}</strong> generations.`,
+    `The most common first name in the family is <strong>${topName?topName[0]:"Kashyap"}</strong>, appearing ${topName?topName[1]:0} times.`,
+    `Family members live in <strong>${locs.size}</strong> different location${locs.size!==1?"s":""}.`,
+    `There are <strong>${nodes.filter(n=>n.t==="w").length}</strong> married-in members and <strong>${nodes.filter(n=>n.t==="d").length}</strong> daughters in the tree.`,
+    `The root ancestor is <strong>Jhunnu Kashyap</strong> — tap any name to learn more about them.`,
+    `Use the <strong>Relationship Calculator</strong> in Stats to find how any two members are related!`,
+  ];
+  let dykIdx=0;
+  const el=document.getElementById("dyk-text");
+  el.innerHTML=facts[0];
+  document.getElementById("dyk-banner").addEventListener("click",()=>{dykIdx=(dykIdx+1)%facts.length;el.innerHTML=facts[dykIdx]});
+}
+
+/* ══════════════════════════════
+   PARALLAX
+══════════════════════════════ */
+const bgEl=document.getElementById("bgParallax");
+window.addEventListener("mousemove",e=>{const x=(e.clientX/window.innerWidth-.5)*18;const y=(e.clientY/window.innerHeight-.5)*12;bgEl.style.transform=`translate(${x}px,${y}px) scale(1.04)`},{passive:true});
+window.addEventListener("deviceorientation",e=>{const x=(e.gamma||0)/4,y=(e.beta||0)/6;bgEl.style.transform=`translate(${x}px,${y}px) scale(1.04)`},{passive:true});
+
+/* ══════════════════════════════
+   KEYBOARD & INIT
+══════════════════════════════ */
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDetails();closeImgModal();closeEdit();suggs.classList.remove("open")}});
+
+renderBirthdays();
+renderDyk();
+</script>
+</body>
+</html>
